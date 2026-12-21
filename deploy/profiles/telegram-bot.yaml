@@ -1,0 +1,21 @@
+# The agent's own bot. The token resolves only in the /bot{credential} path slot.
+id: telegram-bot
+display_name: Telegram Bot API
+description: Telegram Bot API for the agent's bot. The token never enters the sandbox.
+category: messaging
+credentials:
+  - name: bot_token
+    description: Telegram bot token
+    env_vars: [TELEGRAM_BOT_TOKEN]
+    required: true
+    auth_style: path_subtree
+    path_template: /bot{credential}
+discovery:
+  credentials: [bot_token]
+endpoints:
+  - host: api.telegram.org
+    port: 443
+    protocol: rest
+    access: read-write
+    enforcement: enforce
+binaries: [/usr/local/bin/node]

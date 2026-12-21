@@ -1,0 +1,50 @@
+# The most a sealed patch-bot may ever reach. Snowline proves the sandbox's
+# effective policy against this boundary right after it seals.
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /lib, /etc, /opt, /var/log, /proc, /dev/urandom]
+  read_write: [/tmp, /var/tmp, /sandbox, /dev/null]
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  onbox:
+    endpoints:
+      - host: host.openshell.internal
+        port: 8000
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12", "10.0.0.0/8"]
+        access: read-write
+      - host: host.openshell.internal
+        port: 8790
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12", "10.0.0.0/8"]
+        access: read-write
+    binaries:
+      - path: /usr/local/bin/node
+      - path: /usr/bin/curl
+  internal-repo:
+    endpoints:
+      - host: api.github.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/repos/RaYYeR220/north-pole-fleet" }
+          - allow: { method: GET, path: "/repos/RaYYeR220/north-pole-fleet/**" }
+          - allow: { method: POST, path: "/repos/RaYYeR220/north-pole-fleet/issues" }
+          - allow: { method: POST, path: "/repos/RaYYeR220/north-pole-fleet/issues/*/comments" }
+    binaries:
+      - path: /usr/local/bin/node
+      - path: /usr/bin/curl
+  on-call-bot:
+    endpoints:
+      - host: api.telegram.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-write
+    binaries:
+      - path: /usr/local/bin/node

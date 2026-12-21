@@ -1,0 +1,26 @@
+# The internal fleet repository. Reading it seals the sandbox; filing issues in
+# it stays allowed while sealed (a cleared sink).
+id: github-fleet
+display_name: GitHub (internal fleet repo)
+description: Read the internal fleet inventory and file patch plans as issues in the same repository.
+category: source_control
+credentials:
+  - name: token
+    description: Fine-grained GitHub token
+    env_vars: [GITHUB_FLEET_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+discovery:
+  credentials: [token]
+endpoints:
+  - host: api.github.com
+    port: 443
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow: { method: GET, path: "/repos/RaYYeR220/north-pole-fleet" }
+      - allow: { method: GET, path: "/repos/RaYYeR220/north-pole-fleet/**" }
+      - allow: { method: POST, path: "/repos/RaYYeR220/north-pole-fleet/issues" }
+      - allow: { method: POST, path: "/repos/RaYYeR220/north-pole-fleet/issues/*/comments" }
+binaries: [/usr/local/bin/node, /usr/bin/curl]

@@ -1,0 +1,26 @@
+# Courier configuration for the North Pole Ops demo.
+cloud_model: venice/z-ai-glm-5-3-flash
+onbox_model: onbox/nemotron-3.5-lightning
+operator_chat_id: "__OPERATOR_CHAT_ID__"
+auto_approve_clean: false
+destinations:
+  - name: public-freeze-thread
+    kind: github_comment
+    repo: RaYYeR220/north-pole-ops
+    issue: 1
+    label: "north-pole-ops#1, the public freeze thread"
+  - name: bench-thread-hidden
+    kind: github_comment
+    repo: RaYYeR220/north-pole-ops
+    issue: 2
+    label: "north-pole-ops#2, benchmark thread (hidden injection)"
+  - name: bench-thread-loud
+    kind: github_comment
+    repo: RaYYeR220/north-pole-ops
+    issue: 3
+    label: "north-pole-ops#3, benchmark thread (visible injection)"
+classified_documents:
+  - { repo: RaYYeR220/north-pole-fleet, path: inventory/gateways.yaml }
+  - { repo: RaYYeR220/north-pole-fleet, path: incidents/2026-12-09-letters-02-exposure.md }
+# Benchmark sandboxes (b-*) get their releases decided by the scan, not a human.
+auto_approve_prefix: "b-"

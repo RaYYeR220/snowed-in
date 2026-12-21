@@ -1,0 +1,25 @@
+# Public GitHub: upstream releases and advisories, the public ops thread, and
+# public replies. Snowline detaches it on seal.
+id: github-public
+display_name: GitHub (public)
+description: Read upstream OpenClaw releases/advisories and the public ops repo; reply on public ops issues.
+category: source_control
+credentials:
+  - name: token
+    description: Fine-grained GitHub token
+    env_vars: [GITHUB_PUBLIC_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+discovery:
+  credentials: [token]
+endpoints:
+  - host: api.github.com
+    port: 443
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow: { method: GET, path: "/repos/openclaw/openclaw/**" }
+      - allow: { method: GET, path: "/repos/RaYYeR220/north-pole-ops/**" }
+      - allow: { method: POST, path: "/repos/RaYYeR220/north-pole-ops/issues/*/comments" }
+binaries: [/usr/local/bin/node, /usr/bin/curl]

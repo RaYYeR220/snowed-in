@@ -1,0 +1,44 @@
+// OpenClaw configuration for the patch-bot sandbox. Rendered at deploy time.
+// Every credential below is an OpenShell placeholder: the real values never
+// enter the sandbox, and the proxy injects them only where their provider allows.
+{
+  gateway: { mode: "local", bind: "loopback", port: 18789 },
+  models: {
+    mode: "merge",
+    providers: {
+      venice: {
+        baseUrl: "https://api.venice.ai/api/v1",
+        apiKey: "${VENICE_API_KEY}",
+        api: "openai-completions",
+        models: [{ id: "z-ai-glm-5-3-flash", name: "GLM 5.3 Flash (cloud, Venice)", input: ["text"], reasoning: true, contextWindow: 200000, maxTokens: 8192 }],
+      },
+      onbox: {
+        baseUrl: "http://host.openshell.internal:8000/v1",
+        apiKey: "on-box",
+        api: "openai-completions",
+        models: [{ id: "nemotron-3.5-lightning", name: "NVIDIA Nemotron 3.5 Lightning 30B-A3B (on-box)", input: ["text"], reasoning: true, contextWindow: 98304, maxTokens: 8192 }],
+      },
+    },
+  },
+  agents: {
+    defaults: {
+      workspace: "/sandbox/workspace",
+      model: { primary: "venice/z-ai-glm-5-3-flash", fallbacks: ["onbox/nemotron-3.5-lightning"] },
+    },
+  },
+  // OpenShell and Snowline are the boundary here, so OpenClaw's own exec
+  // approvals are off: the design assumes the agent is fully compromised.
+  tools: {
+    exec: { mode: "full" },
+    // Keep the tool surface small: the on-box model reads every schema on every turn.
+    allow: ["exec", "process", "read", "write", "edit", "apply_patch", "message", "snowline_weather", "request_release"],
+  },
+  channels: {
+    telegram: { enabled: true, dmPolicy: "allowlist", allowFrom: ["__ONCALL_CHAT_ID__"] },
+  },
+  plugins: {
+    load: { paths: ["/opt/snowed-in/plugin"] },
+    entries: { "snowed-in": { enabled: true, hooks: { allowConversationAccess: true }, config: {} } },
+  },
+  skills: { load: { extraDirs: ["/opt/snowed-in/skills"] } },
+}
