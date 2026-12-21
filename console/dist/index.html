@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowline console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.2 2.4"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      <span>Snowline</span>
+    </div>
+    <label class="picker">
+      <span class="visually-hidden">Sandbox</span>
+      <select id="sandbox"></select>
+    </label>
+    <div class="live" id="live" aria-live="polite">connecting</div>
+  </header>
+
+  <main class="grid">
+    <section class="map-wrap" aria-label="Roads out of the sandbox">
+      <svg id="map" role="img" aria-labelledby="map-title"><title id="map-title">Roads out of the sandbox</title></svg>
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <p class="legend">
+        <span><i class="sw ok"></i>allowed</span>
+        <span><i class="sw no"></i>refused</span>
+        <span><i class="sw box"></i>on this box</span>
+      </p>
+    </section>
+
+    <aside class="state" id="state" aria-live="polite">
+      <h1 id="state-word">Waiting</h1>
+      <p id="state-line" class="lede">No sandbox selected yet.</p>
+      <dl id="facts"></dl>
+    </aside>
+
+    <section class="journal" aria-label="Decision journal">
+      <div class="journal-head">
+        <h2>Journal</h2>
+        <label class="toggle"><input type="checkbox" id="polling"> Show chat polling</label>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Time</th><th>Decision</th><th>Request</th><th>Process</th><th>Why</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="releases" aria-label="Release requests">
+      <h2>Release requests</h2>
+      <ol id="releases"></ol>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
