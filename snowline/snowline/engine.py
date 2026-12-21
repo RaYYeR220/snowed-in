@@ -72,9 +72,9 @@ def decide(c: Classification, sealed: bool, req: Request) -> Verdict:
     )
 
 
-def decide_body(pending: tuple[Rule, ...], body: bytes, content_type: str) -> Verdict:
+def decide_body(pending: tuple[Rule, ...], body: bytes, content_type: str, query: str = "") -> Verdict:
     for sink in pending:
-        if body_matches(sink, body, content_type):
+        if body_matches(sink, body, content_type, query):
             return Verdict(Action.ALLOW, reason_code="cleared_sink", note=f"cleared sink '{sink.name}' (body checked)")
     return Verdict(
         Action.DENY,

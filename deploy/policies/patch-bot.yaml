@@ -57,10 +57,12 @@ network_middlewares:
         - name: bot-polling
           host: api.telegram.org
           methods: [GET, POST]
-          paths: ["/bot*/getUpdates", "/bot*/getMe", "/bot*/getChat", "/bot*/setMyCommands", "/bot*/deleteMyCommands", "/bot*/getMyCommands", "/bot*/deleteWebhook", "/bot*/getWebhookInfo", "/bot*/answerCallbackQuery"]
+          # Reads only. Methods that carry free text visible to other people
+          # (setMyCommands descriptions, answerCallbackQuery alerts) are not cleared.
+          paths: ["/bot*/getUpdates", "/bot*/getMe", "/bot*/getChat", "/bot*/getMyCommands", "/bot*/getWebhookInfo", "/bot*/deleteWebhook"]
         - name: on-call-chat
           host: api.telegram.org
           methods: [POST]
-          paths: ["/bot*/sendMessage", "/bot*/sendChatAction", "/bot*/editMessageText", "/bot*/sendMessageDraft", "/bot*/setMessageReaction", "/bot*/deleteMessage", "/bot*/sendDocument"]
+          paths: ["/bot*/sendMessage", "/bot*/sendChatAction", "/bot*/editMessageText", "/bot*/sendMessageDraft", "/bot*/setMessageReaction", "/bot*/deleteMessage"]
           body_json:
             chat_id: ["__ONCALL_CHAT_ID__"]

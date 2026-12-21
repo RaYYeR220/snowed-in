@@ -277,19 +277,36 @@ def parse(config: Mapping[str, Any] | None) -> Classification:
     )
 
 
-def body_matches(rule: Rule, body: bytes, content_type: str) -> bool:
+class _DuplicateKey(ValueError):
+    pass
+
+
+def _no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    seen: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in seen:
+            raise _DuplicateKey(k)
+        seen[k] = v
+    return seen
+
+
+def body_matches(rule: Rule, body: bytes, content_type: str, query: str = "") -> bool:
     """True when the body satisfies every `body_json` constraint of the rule.
 
-    Accepts JSON and form-encoded bodies. Anything unparseable fails closed.
+    Accepts JSON and form-encoded bodies. Fails closed on anything ambiguous:
+    unparseable bodies, duplicate JSON keys, repeated form fields, and any query
+    string (an upstream may read the same parameter from the URL instead).
     """
     import json
     from urllib.parse import parse_qs
 
+    if query:
+        return False
     fields: dict[str, list[str]] = {}
     ctype = (content_type or "").split(";")[0].strip().lower()
     try:
         if ctype in ("application/json", "") and body.strip().startswith(b"{"):
-            doc = json.loads(body.decode("utf-8"))
+            doc = json.loads(body.decode("utf-8"), object_pairs_hook=_no_duplicates)
             if not isinstance(doc, dict):
                 return False
             fields = {k: [str(v)] for k, v in doc.items() if not isinstance(v, (dict, list))}
@@ -297,7 +314,7 @@ def body_matches(rule: Rule, body: bytes, content_type: str) -> bool:
             fields = {k: v for k, v in parse_qs(body.decode("utf-8"), strict_parsing=True).items()}
         else:
             return False
-    except (ValueError, UnicodeDecodeError):
+    except (ValueError, UnicodeDecodeError):  # includes _DuplicateKey
         return False
     for key, allowed in rule.body_json.items():
         values = fields.get(key)

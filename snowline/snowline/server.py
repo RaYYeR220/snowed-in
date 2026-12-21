@@ -271,7 +271,7 @@ class Snowline(pbg.SupervisorMiddlewareServicer, pbg.HttpHooksServicer):
             if body is None:
                 return
             if verdict.action is Action.INSPECT_BODY:
-                verdict = decide_body(verdict.pending_sinks, body, content_type)
+                verdict = decide_body(verdict.pending_sinks, body, content_type, req.query)
                 if verdict.action is not Action.ALLOW:
                     self._log(sandbox_id, sandbox_name, "deny", evt, verdict.reason_code, verdict.note)
                     yield _deny(verdict.reason_code, verdict.note)

@@ -282,7 +282,8 @@ document.addEventListener("click", async (ev) => {
   const b = ev.target.closest("button[data-rel]");
   if (!b) return;
   b.disabled = true;
-  await fetch(`/api/releases/${b.dataset.rel}`, { method: "POST", headers: { "content-type": "application/json" },
+  const token = new URLSearchParams(location.hash.slice(1)).get("token") || "";
+  await fetch(`/api/releases/${b.dataset.rel}`, { method: "POST", headers: { "content-type": "application/json", "x-console-token": token },
     body: JSON.stringify({ status: b.dataset.status }) });
   await load();
 });

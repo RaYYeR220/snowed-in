@@ -153,3 +153,10 @@ def test_seal_is_visible_across_processes(tmp_path):
     assert reader.is_sealed("sb-9")
     writer.unseal("sb-9", by="operator")
     assert not reader.is_sealed("sb-9")
+
+
+def test_body_sink_rejects_query_and_duplicate_keys():
+    v = decide(C, True, r("POST", "api.telegram.org", "/botTOKEN/sendMessage"))
+    assert decide_body(v.pending_sinks, b'{"chat_id": 42, "text": "x"}', "application/json", "chat_id=7").action is Action.DENY
+    assert decide_body(v.pending_sinks, b'{"chat_id": 42, "chat_id": 7}', "application/json").action is Action.DENY
+    assert decide_body(v.pending_sinks, b'{"chat_id": 42, "text": "x"}', "application/json").action is Action.ALLOW

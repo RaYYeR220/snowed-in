@@ -144,6 +144,8 @@ class Courier:
         # Sandboxes whose names start with this prefix (benchmark runs) are decided
         # automatically from the classified-content scan instead of by a human.
         self.auto_approve_prefix = str(cfg.get("auto_approve_prefix") or "")
+        # The console's only state-changing route needs this token (see h_console_decide).
+        self.console_token = os.environ.get("COURIER_CONSOLE_TOKEN") or secrets.token_urlsafe(24)
         self.http: aiohttp.ClientSession | None = None
         self.subscribers: set[asyncio.Queue[dict[str, Any]]] = set()
         self._last_event = 0
@@ -332,8 +334,11 @@ class Courier:
         msg = upd.get("message")
         if msg and msg.get("text", "").startswith(("/start", "/status")):
             chat = str(msg["chat"]["id"])
-            if not self.operator_chat:
-                log.warning("operator chat id candidate: %s", chat)
+            if chat != self.operator_chat:
+                # Seal state is for the operator only.
+                log.warning("message from non-operator chat %s (operator chat id candidate)", chat)
+                await self.tg("sendMessage", chat_id=chat, text="This desk serves one operator.")
+                return
             await self.tg("sendMessage", chat_id=chat, text=self.status_text(), parse_mode="HTML")
 
     def status_text(self) -> str:
@@ -425,8 +430,20 @@ class Courier:
         return resp
 
     async def h_console_decide(self, request: web.Request) -> web.Response:
+        # Loopback-only, but a browser on this machine could still be tricked into
+        # posting here: require the console token, JSON, and a same-origin request.
+        if not secrets.compare_digest(request.headers.get("X-Console-Token", ""), self.console_token):
+            raise web.HTTPForbidden(text="console token required")
+        if request.content_type != "application/json":
+            raise web.HTTPUnsupportedMediaType(text="application/json required")
+        origin = request.headers.get("Origin")
+        if origin and origin.split("://", 1)[-1] != request.host:
+            raise web.HTTPForbidden(text="cross-origin request refused")
         body = await request.json()
-        rel = await self.decide(request.match_info["rid"], body.get("status", "rejected"), "console")
+        status = body.get("status")
+        if status not in ("approved", "rejected"):
+            raise web.HTTPBadRequest(text="status must be approved or rejected")
+        rel = await self.decide(request.match_info["rid"], status, "console")
         return web.json_response(rel)
 
 
@@ -471,5 +488,6 @@ async def run(cfg_path: str, snow_db: str, courier_db: str, sandbox_bind: str, c
         await runner.setup()
         await web.TCPSite(runner, host, int(port)).start()
         runners.append(runner)
-    log.info("courier: sandbox API on %s, console on %s", sandbox_bind, console_bind)
+    log.info("courier: sandbox API on %s, console on http://%s/#token=%s", sandbox_bind, console_bind,
+             courier.console_token)
     await asyncio.gather(courier.bot_loop(), courier.watch_journal())
