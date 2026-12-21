@@ -1,0 +1,18 @@
+{
+  "name": "@snowed-in/openclaw-plugin",
+  "version": "0.1.0",
+  "description": "OpenClaw side of Snowed In: on-box model routing once the sandbox is sealed, the weather report, and human-approved releases.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.16"
+  },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.12.16", "minGatewayVersion": "2026.12.16" },
+    "build": { "openclawVersion": "2026.12.17", "pluginSdkVersion": "2026.12.17" }
+  }
+}

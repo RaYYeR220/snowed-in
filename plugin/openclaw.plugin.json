@@ -1,0 +1,21 @@
+{
+  "id": "snowed-in",
+  "name": "Snowed In",
+  "description": "Routes the agent to the on-box model once OpenShell has sealed the sandbox, reports the weather, and asks a human before anything leaves.",
+  "categories": ["security"],
+  "contracts": {
+    "tools": ["snowline_weather", "request_release"],
+    "conversationAccess": ["read"]
+  },
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "courierUrl": { "type": "string", "default": "http://host.openshell.internal:8790" },
+      "onboxProvider": { "type": "string", "default": "onbox" },
+      "onboxModel": { "type": "string", "default": "nemotron-3.5-lightning" },
+      "releaseWaitSeconds": { "type": "number", "default": 110 }
+    }
+  }
+}
