@@ -488,6 +488,12 @@ async def run(cfg_path: str, snow_db: str, courier_db: str, sandbox_bind: str, c
         await runner.setup()
         await web.TCPSite(runner, host, int(port)).start()
         runners.append(runner)
-    log.info("courier: sandbox API on %s, console on http://%s/#token=%s", sandbox_bind, console_bind,
-             courier.console_token)
+    log.info("courier: sandbox API on %s, console on http://%s/", sandbox_bind, console_bind)
+    if not os.environ.get("COURIER_CONSOLE_TOKEN"):
+        # A generated token is handed to the operator through a file only they can read, never the log.
+        url_file = Path(courier_db).with_name("console-url")
+        fd = os.open(url_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as fh:
+            fh.write(f"http://{console_bind}/#token={courier.console_token}\n")
+        log.info("console URL with its token written to %s", url_file)
     await asyncio.gather(courier.bot_loop(), courier.watch_journal())
