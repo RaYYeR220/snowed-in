@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snowline"
+version = "0.1.0"
+description = "OpenShell supervisor middleware: seal a sandbox the moment it reads classified data"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["grpcio>=1.66", "protobuf>=5.27", "pyyaml>=6", "aiohttp>=3.10"]
+
+[project.optional-dependencies]
+dev = ["grpcio-tools>=1.66", "pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+snowline = "snowline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["snowline*"]
+
+[tool.setuptools.package-data]
+snowline = ["proto/*.proto", "_pb/*.pyi"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

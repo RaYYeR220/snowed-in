@@ -1,0 +1,33 @@
+# local state and secrets
+.env
+*.env
+secrets*
+*.db
+*.sqlite*
+
+# rendered deploy files (contain chat ids)
+deploy/rendered/
+image/rendered/
+
+# build and tool output
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+*.egg-info/
+.playwright-mcp/
+results/v1-precheck/
+results/scratch/
+
+# working notes and design explorations never ship
+BRIEF.md
+SHIP-STATE.md
+*-internal/
+.remember/
+.claude/
+superpowers/
+docs/superpowers/
+ui-prototypes/
+mockups/
+variants/
