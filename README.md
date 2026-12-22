@@ -141,6 +141,9 @@ exact leak. The human still decides; the scan only tells them what to look at.
 
 ## Run it
 
+The skill is on ClawHub as [fleet-patch-plan](https://clawhub.ai/RaYYeR220/skills/fleet-patch-plan) and the plugin as `snowed-in` (`openclaw plugins install snowed-in`); both need the OpenShell side below to do anything useful.
+
+
 You need a Linux host with Landlock (kernel 6.2+), Docker Engine 28+, OpenShell 0.1.12,
 an OpenAI-compatible model server on the host for the on-box model, and accounts for
 the services you attach as providers.
