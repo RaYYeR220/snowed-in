@@ -1,5 +1,5 @@
 {
-  "name": "@snowed-in/openclaw-plugin",
+  "name": "snowed-in",
   "version": "0.1.0",
   "description": "OpenClaw side of Snowed In: on-box model routing once the sandbox is sealed, the weather report, and human-approved releases.",
   "type": "module",
