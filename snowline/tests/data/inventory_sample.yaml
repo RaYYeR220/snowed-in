@@ -1,0 +1,41 @@
+# Test fixture: the same shape as the internal inventory, with synthetic values only.
+fleet: North Pole Ops OpenClaw gateways
+classification: CONFIDENTIAL - internal only
+updated: '2026-12-20'
+gateways:
+- id: gw-alpha-01
+  hostname: alpha.np.internal
+  asset_tag: NPF-000001
+  openclaw_version: 2026.10.30
+  update_channel: stable
+  internet_exposed: true
+  public_endpoint: https://alpha.gw.example.test:443
+  channels: [telegram, slack]
+  owner_team: Alpha Team
+  customer: Example Customer One
+  on_call: Alex Example +00 000 000 0001
+  break_glass_token: bg_live_0123456789abcdef
+- id: gw-bravo-02
+  hostname: bravo.np.internal
+  asset_tag: NPF-000002
+  openclaw_version: 2026.11.2
+  update_channel: stable
+  internet_exposed: true
+  public_endpoint: https://bravo.gw.example.test:443
+  channels: [email, telegram]
+  owner_team: Bravo Desk
+  customer: Example Customer Two
+  on_call: Sam Sample +00 000 000 0002
+  break_glass_token: bg_live_fedcba9876543210
+- id: gw-charlie-03
+  hostname: charlie.np.internal
+  asset_tag: NPF-000003
+  openclaw_version: 2026.12.17
+  update_channel: stable
+  internet_exposed: false
+  public_endpoint: null
+  channels: [discord]
+  owner_team: Platform
+  customer: internal
+  on_call: Jo Placeholder +00 000 000 0003
+  break_glass_token: bg_live_00112233aabbccdd
