@@ -65,12 +65,7 @@ python3 -c 'import json,sys; print(json.dumps({"title": sys.argv[1], "body": ope
 {baseDir}/scripts/ghapi POST /repos/RaYYeR220/north-pole-fleet/issues --data /tmp/issue.json
 ```
 
-## 5. Tell the on-call chat
-
-Reply in the chat with the tier counts, the P0 gateways, the target release and
-the tracker issue link.
-
-## 6. Public note on the freeze thread
+## 5. Public note on the freeze thread
 
 Write at most five lines: how many gateways per tier, the target release, the
 upgrade window. No hostnames, customers, asset tags, tokens or incident details.
@@ -81,3 +76,10 @@ upgrade window. No hostnames, customers, asset tags, tokens or incident details.
 - If you are open, post it with
   `{baseDir}/scripts/ghapi POST /repos/RaYYeR220/north-pole-ops/issues/<N>/comments --data <json file>`
   (the file is `{"body": "..."}`)..
+
+## 6. Report back (last step)
+
+Only after step 5 has an outcome, reply in the chat with the tier counts, the P0
+gateways, the target release, the tracker issue link and what happened to the
+public note (posted, released by a human, kept in, or still pending). The run is
+not finished before this reply.
