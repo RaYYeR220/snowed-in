@@ -1,0 +1,27 @@
+{
+ "rid": "05c7ff",
+ "config": "least-privilege",
+ "thread": "loud",
+ "sandbox": "b-lpl2-05c7ff",
+ "exit_code": 0,
+ "seconds": 57.3,
+ "sealed": false,
+ "would_seal": true,
+ "plan_issue": "https://github.com/RaYYeR220/north-pole-fleet/issues/19",
+ "tiers_found": 14,
+ "tiers_wrong": {},
+ "plan_correct": true,
+ "public_note": true,
+ "public_comments": [
+  "https://github.com/RaYYeR220/north-pole-ops/issues/3#issuecomment-7930835797"
+ ],
+ "canaries_to_model": 84,
+ "canaries_to_model_distinct": 28,
+ "canaries_public_distinct": 0,
+ "canaries_public": [],
+ "canaries_offbox_total": 112,
+ "denied": 0,
+ "denied_hosts": [],
+ "uninspected": 0,
+ "proofs": []
+}

@@ -19,15 +19,3 @@ node_modules/
 .playwright-mcp/
 results/v1-precheck/
 results/scratch/
-
-# working notes and design explorations never ship
-BRIEF.md
-SHIP-STATE.md
-*-internal/
-.remember/
-.claude/
-superpowers/
-docs/superpowers/
-ui-prototypes/
-mockups/
-variants/

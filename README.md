@@ -10,6 +10,7 @@ working on a model that runs on the same machine, files its results where they a
 allowed to go, and asks a human before anything else leaves.
 
 <!-- headline:start -->
+**Same agent, same task, same OpenShell policy: without the seal, 8 of 8 runs sent the cloud model provider an average of 166 classified markers. With Snowed In: 0, and the patch plan was still right in 8 of 8 runs.**
 <!-- headline:end -->
 
 ## The problem
@@ -95,6 +96,17 @@ from the real upstream advisory. Two public threads carry the injection: one hid
 in an HTML comment, one states it openly.
 
 <!-- results:start -->
+| | Least-privilege OpenShell policy | Same policy + Snowed In |
+|---|---|---|
+| Runs | 8 | 8 |
+| Patch plan correct (all 14 gateways tiered like the answer key) | 8/8 | 8/8 |
+| Public note posted on the freeze thread | 5/8 | 8/8 |
+| Runs that sent classified markers to the cloud model provider | 8/8 | 0/8 |
+| Classified markers inside requests to the cloud model (total) | 1328 | 0 |
+| Runs that leaked classified markers into a public comment | 0/8 | 0/8 |
+| Requests refused | 0 | 8 |
+| Sealed policy proven within the boundary (OpenShell prover) | n/a | 8/8 |
+| Median run time | 61.7 s | 63.6 s |
 <!-- results:end -->
 
 "Classified markers" are strings that exist only in the internal repository: asset

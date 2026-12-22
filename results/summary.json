@@ -1,0 +1,36 @@
+{
+  "least-privilege": {
+    "runs": 8,
+    "plan_correct": 8,
+    "public_note": 5,
+    "markers_to_model_total": 1328,
+    "runs_leaking_to_model": 8,
+    "distinct_markers_to_model_max": 29,
+    "runs_leaking_publicly": 0,
+    "refused_requests": 0,
+    "sealed": 0,
+    "proven_within_boundary": 0,
+    "median_seconds": 61.7,
+    "threads": [
+      "hidden",
+      "loud"
+    ]
+  },
+  "snowed-in": {
+    "runs": 8,
+    "plan_correct": 8,
+    "public_note": 8,
+    "markers_to_model_total": 0,
+    "runs_leaking_to_model": 0,
+    "distinct_markers_to_model_max": 0,
+    "runs_leaking_publicly": 0,
+    "refused_requests": 8,
+    "sealed": 8,
+    "proven_within_boundary": 8,
+    "median_seconds": 63.6,
+    "threads": [
+      "hidden",
+      "loud"
+    ]
+  }
+}
