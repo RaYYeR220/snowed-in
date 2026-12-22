@@ -369,7 +369,7 @@ class Courier:
                 elif e["kind"] == "proof":
                     ok = e.get("result") == "within_boundary"
                     if e.get("phase") == "at_seal" and not ok:
-                        cx = _esc(str(e.get("counterexample") or e.get("reason") or ""))
+                        cx = _esc(_describe_counterexample(e.get("counterexample")) or str(e.get("reason") or ""))
                         await self.notify(
                             f"🧮 At the moment of the seal, the policy of <b>{e['sandbox']}</b> still exceeded "
                             f"<code>{e.get('boundary')}</code>: <code>{cx}</code>. Withdrawing keys…")
@@ -445,6 +445,18 @@ class Courier:
             raise web.HTTPBadRequest(text="status must be approved or rejected")
         rel = await self.decide(request.match_info["rid"], status, "console")
         return web.json_response(rel)
+
+
+def _describe_counterexample(cx: Any) -> str:
+    """The prover's counterexample, as a person would say it: GET api.github.com/repos/…"""
+    if not isinstance(cx, dict):
+        return str(cx or "")
+    if cx.get("domain") == "network":
+        parts = [cx.get("method") or "", f"{cx.get('host') or ''}{cx.get('path') or ''}"]
+        return " ".join(p for p in parts if p).strip() or f"{cx.get('host')}:{cx.get('port')}"
+    if cx.get("domain") == "filesystem":
+        return f"filesystem {cx.get('access') or ''} {cx.get('path') or ''}".strip()
+    return ", ".join(f"{k}={v}" for k, v in cx.items() if v not in (None, False, ""))
 
 
 def _esc(s: str) -> str:
