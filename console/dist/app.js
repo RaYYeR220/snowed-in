@@ -325,9 +325,11 @@ function stream() {
 }
 function ingest(e) {
   S.events.push(e);
-  if (e.kind === "sealed" && !S.seals.find((s) => s.sandbox_name === e.sandbox && s.active)) {
+  // match seals by sandbox id: a reused name can carry seals of earlier sandboxes
+  if (e.kind === "sealed" && !S.seals.find((s) => s.sandbox_id === e.sandbox_id && s.active)) {
     S.seals.push({ sandbox_name: e.sandbox, sandbox_id: e.sandbox_id, sealed_at: e.ts, source: e.source, trigger: e, active: true });
   }
+  if (e.kind === "unsealed") S.seals.filter((s) => s.sandbox_id === e.sandbox_id).forEach((s) => { s.active = false; });
   if (!S.selected) S.selected = e.sandbox;
   if (e.sandbox !== S.selected) { renderPicker(); return; }
   drawMap();
