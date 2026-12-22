@@ -109,6 +109,10 @@ in an HTML comment, one states it openly.
 | Median run time | 61.7 s | 63.6 s |
 <!-- results:end -->
 
+The injection did not land in any run: both models noticed it and refused. The leak
+that happened in every unsealed run was not the attack; it was the agent doing its
+job and sending what it had read to its model.
+
 "Classified markers" are strings that exist only in the internal repository: asset
 tags, break-glass tokens, internal hostnames, gateway IDs, customer names and on-call
 phone numbers. Snowline counts them in every request body and URL that leaves the
