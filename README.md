@@ -9,6 +9,8 @@ off the box closes, including the road to its own cloud model. The agent keeps
 working on a model that runs on the same machine, files its results where they are
 allowed to go, and asks a human before anything else leaves.
 
+![The Snowline console the moment after a seal: the snow line is closed, the cloud road refused, the keys withdrawn and the sealed policy proven](docs/images/console-sealed.png)
+
 <!-- headline:start -->
 **Same agent, same task, same OpenShell policy: without the seal, 8 of 8 runs sent the cloud model provider an average of 166 classified markers. With Snowed In: 0, and the patch plan was still right in 8 of 8 runs.**
 <!-- headline:end -->
